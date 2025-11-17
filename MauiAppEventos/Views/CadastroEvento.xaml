@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppEventos.Models"
+             xmlns:converters="clr-namespace:MauiAppEventos.Converters" x:Class="MauiAppEventos.Views.CadastroEventoPage">
+
+    <ContentPage.Resources>
+        <converters:CurrencyConverter x:Key="CurrencyConverter" />
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <models:Evento />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Detalhes do Evento" FontSize="Title" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+
+            <Frame Padding="10" CornerRadius="10" BackgroundColor="{StaticResource Gray100}">
+                <Entry Placeholder="Nome do Evento" 
+                       Text="{Binding Nome}" 
+                       ClearButtonVisibility="WhileEditing" />
+            </Frame>
+
+            <Frame Padding="10" CornerRadius="10" BackgroundColor="{StaticResource Gray100}">
+                <Entry Placeholder="Local do Evento" 
+                       Text="{Binding Local}" 
+                       ClearButtonVisibility="WhileEditing" />
+            </Frame>
+
+            <Label Text="Período do Evento" FontSize="Medium" FontAttributes="Bold" Margin="0,10,0,0"/>
+
+            <Label Text="Data de Início:" FontSize="Small" FontAttributes="Bold"/>
+            <DatePicker x:Name="dtpckDataInicio" 
+                        Date="{Binding DataInicio}" 
+                        Format="dd/MM/yyyy"
+                        DateSelected="OnDataInicioSelected" />
+            
+            <Label Text="Data de Término:" FontSize="Small" FontAttributes="Bold"/>
+            <DatePicker x:Name="dtpckDataTermino" Date="{Binding DataTermino}" Format="dd/MM/yyyy"/>
+
+            <Label Text="Participantes e Custos" FontSize="Medium" FontAttributes="Bold" Margin="0,10,0,0"/>
+
+            <Label Text="Número de Participantes:" FontSize="Small" FontAttributes="Bold" />
+            <Frame Padding="10" CornerRadius="10" BackgroundColor="{StaticResource Gray100}">
+                <Entry Placeholder="Ex: 7" 
+                       Text="{Binding NumeroParticipantes}" 
+                       Keyboard="Numeric" 
+                       ClearButtonVisibility="WhileEditing" />
+            </Frame>
+
+            <Label Text="Custo por Participante (R$):" FontSize="Small" FontAttributes="Bold" />
+            <Frame Padding="10" CornerRadius="10" BackgroundColor="{StaticResource Gray100}">
+                <Entry Placeholder="Ex: 85,50" 
+                       Text="{Binding CustoPorParticipante, Converter={StaticResource CurrencyConverter}}" 
+                       Keyboard="Default" 
+                       ClearButtonVisibility="WhileEditing" />
+            </Frame>
+
+            <Button Text="Cadastrar Evento e Ver Resumo" 
+                    Clicked="OnCadastrarClicked" 
+                    Margin="0,20,0,0"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
